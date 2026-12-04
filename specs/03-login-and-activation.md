@@ -1,6 +1,6 @@
 # SPEC 03 — Login y activación de cuenta (calco de login.dc.html + activar-cuenta.dc.html)
 
-> **Estado:** Aprobado
+> **Estado:** Borrador
 > **Depende de:** Spec 01 (layout global, fuentes Fredoka/Nunito, tokens CSS e iconos compartidos)
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar las páginas standalone `/login` y `/activate-account` como calco visual de sus templates, sin autenticación real, sin selector de rol y con navegación cruzada entre ambas.
@@ -94,26 +94,26 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] `/login` renderiza el layout de dos columnas con panel naranja a la izquierda y formulario a la derecha.
-- [ ] En viewport `< md` el login se apila en una columna.
-- [ ] `/login` no muestra el selector `Personal`/`Familia` ni el bloque `INGRESO COMO`.
-- [ ] El campo `EMAIL` de `/login` aparece prellenado con `caro@opendaycare.com`.
-- [ ] El campo `CONTRASEÑA` de `/login` aparece vacío con placeholder `••••••••`.
-- [ ] El botón `Iniciar sesión` navega a `/`.
-- [ ] El link `Activá tu cuenta` navega a `/activate-account`.
-- [ ] El link `¿Olvidaste tu contraseña?` queda como placeholder sin navegación.
-- [ ] `/activate-account` renderiza el layout centrado con logo, título, tarjeta de invitación y formulario.
-- [ ] La tarjeta de invitación muestra avatar `M` y `Mateo · Sala Soles`.
-- [ ] El código aparece prellenado con `7K4P9` y el email con `lucia.fernandez@gmail.com`.
-- [ ] El campo `CREAR CONTRASEÑA` aparece vacío con placeholder `••••••••`.
-- [ ] El checkbox de consentimiento aparece marcado y se puede desmarcar y volver a marcar.
-- [ ] El botón `Activar mi cuenta` navega a `/login`.
-- [ ] El link `Iniciar sesión` navega a `/login`.
-- [ ] Ninguna de las dos pantallas muestra `Sidebar` ni `MobileNav`.
-- [ ] Las fuentes Fredoka/Nunito y la paleta coinciden con los templates.
-- [ ] `npm run lint` pasa sin errores.
-- [ ] `npx tsc --noEmit` pasa sin errores.
-- [ ] No hay errores en la consola del navegador al cargar ambas páginas.
+- [x] `/login` renderiza el layout de dos columnas con panel naranja a la izquierda y formulario a la derecha.
+- [x] En viewport `< md` el login se apila en una columna.
+- [x] `/login` no muestra el selector `Personal`/`Familia` ni el bloque `INGRESO COMO`.
+- [x] El campo `EMAIL` de `/login` aparece prellenado con `caro@opendaycare.com`.
+- [x] El campo `CONTRASEÑA` de `/login` aparece vacío con placeholder `••••••••`.
+- [x] El botón `Iniciar sesión` navega a `/`.
+- [x] El link `Activá tu cuenta` navega a `/activate-account`.
+- [x] El link `¿Olvidaste tu contraseña?` queda como placeholder sin navegación.
+- [x] `/activate-account` renderiza el layout centrado con logo, título, tarjeta de invitación y formulario.
+- [x] La tarjeta de invitación muestra avatar `M` y `Mateo · Sala Soles`.
+- [x] El código aparece prellenado con `7K4P9` y el email con `lucia.fernandez@gmail.com`.
+- [x] El campo `CREAR CONTRASEÑA` aparece vacío con placeholder `••••••••`.
+- [x] El checkbox de consentimiento aparece marcado y se puede desmarcar y volver a marcar.
+- [x] El botón `Activar mi cuenta` navega a `/login`.
+- [x] El link `Iniciar sesión` navega a `/login`.
+- [x] Ninguna de las dos pantallas muestra `Sidebar` ni `MobileNav`.
+- [x] Las fuentes Fredoka/Nunito y la paleta coinciden con los templates.
+- [x] `npm run lint` pasa sin errores.
+- [x] `npx tsc --noEmit` pasa sin errores.
+- [x] No hay errores en la consola del navegador al cargar ambas páginas.
 
 ## Decisions
 
