@@ -1,6 +1,6 @@
 # SPEC 04 — Modal para agregar un niño (calco de agregar-nino.dc.html)
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** Spec 01 (tokens, fuentes, iconos), Spec 02 (lista `/kids`, modelo `Kid`, `KidCard`, perfil `/kids/[id]`)
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar un modal "Agregar niño" sobre `/kids` que cree un niño real en `localStorage` y lo muestre en la lista y en su perfil.
@@ -94,26 +94,26 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] Click en `Agregar niño` en `/kids` abre el modal con overlay y tarjeta centrada de `max-width:520px`.
-- [ ] El modal muestra nombre, fecha de nacimiento, sala (`<select>` con `Soles`), alergias y notas médicas.
-- [ ] El header muestra `Cancelar`, el título `Agregar niño` y `Guardar` con los estilos del template.
-- [ ] `Cancelar` cierra el modal y deja la lista sin cambios.
-- [ ] Abrir el modal agrega `?add=1` a la URL; cerrarlo lo quita.
-- [ ] Cargar `/kids?add=1` abre el modal.
-- [ ] `Guardar` con nombre vacío muestra error inline y no cierra el modal.
-- [ ] `Guardar` con fecha vacía o inválida muestra error inline y no cierra el modal.
-- [ ] `Guardar` con datos válidos crea el niño y redirige a `/kids/[id]`.
-- [ ] El niño nuevo aparece en `/kids`.
-- [ ] El niño nuevo persiste en `/kids` tras recargar la página.
-- [ ] El perfil del niño nuevo muestra nombre, edad, sala, fecha de nacimiento e ingreso.
-- [ ] `15/03/2022` produce `15 mar 2022` y la edad correcta.
-- [ ] Alergias `Maní, Lactosa` producen `peanut` y `lactose`, y la tarjeta muestra el badge `MANÍ`.
-- [ ] Un niño nuevo sin padres muestra el badge `VINCULAR` en la lista.
-- [ ] Dos niños con el mismo nombre reciben `id` distintos y ambos aparecen.
-- [ ] Los 8 niños mock y sus perfiles siguen renderizando sin cambios.
-- [ ] No hay advertencias de hidratación ni errores en la consola.
-- [ ] `npm run lint` pasa sin errores.
-- [ ] `npx tsc --noEmit` pasa sin errores.
+- [x] Click en `Agregar niño` en `/kids` abre el modal con overlay y tarjeta centrada de `max-width:520px`.
+- [x] El modal muestra nombre, fecha de nacimiento, sala (`<select>` con `Soles`), alergias y notas médicas.
+- [x] El header muestra `Cancelar`, el título `Agregar niño` y `Guardar` con los estilos del template.
+- [x] `Cancelar` cierra el modal y deja la lista sin cambios.
+- [x] Abrir el modal agrega `?add=1` a la URL; cerrarlo lo quita.
+- [x] Cargar `/kids?add=1` abre el modal.
+- [x] `Guardar` con nombre vacío muestra error inline y no cierra el modal.
+- [x] `Guardar` con fecha vacía o inválida muestra error inline y no cierra el modal.
+- [x] `Guardar` con datos válidos crea el niño y redirige a `/kids/[id]`.
+- [x] El niño nuevo aparece en `/kids`.
+- [x] El niño nuevo persiste en `/kids` tras recargar la página.
+- [x] El perfil del niño nuevo muestra nombre, edad, sala, fecha de nacimiento e ingreso.
+- [x] `15/03/2022` produce `15 mar 2022` y la edad correcta.
+- [x] Alergias `Maní, Lactosa` producen `peanut` y `lactose`, y la tarjeta muestra el badge `MANÍ`.
+- [x] Un niño nuevo sin padres muestra el badge `VINCULAR` en la lista.
+- [x] Dos niños con el mismo nombre reciben `id` distintos y ambos aparecen.
+- [x] Los 8 niños mock y sus perfiles siguen renderizando sin cambios.
+- [x] No hay advertencias de hidratación ni errores en la consola.
+- [x] `npm run lint` pasa sin errores.
+- [x] `npx tsc --noEmit` pasa sin errores.
 
 ## Decisions
 

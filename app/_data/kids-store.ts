@@ -2,6 +2,11 @@ import { kids, type AllergyType, type Kid } from '@/app/_data/kids';
 
 export const KIDS_STORAGE_KEY = 'opendaycare:kids:v1';
 
+const KIDS_CHANGED_EVENT = 'opendaycare:kids:changed';
+
+let cachedStoredRaw: string | null = null;
+let cachedSnapshot: Kid[] | null = null;
+
 export interface AddKidFormValues {
   fullName: string;
   birthDate: string;
@@ -152,12 +157,10 @@ export function buildKid(
   };
 }
 
-export function readStoredKids(): Kid[] {
-  if (typeof window === 'undefined') return [];
+function parseStoredKids(raw: string | null): Kid[] {
+  if (!raw) return [];
 
   try {
-    const raw = window.localStorage.getItem(KIDS_STORAGE_KEY);
-    if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as Kid[]) : [];
   } catch {
@@ -165,8 +168,49 @@ export function readStoredKids(): Kid[] {
   }
 }
 
+export function readStoredKids(): Kid[] {
+  if (typeof window === 'undefined') return [];
+
+  try {
+    return parseStoredKids(window.localStorage.getItem(KIDS_STORAGE_KEY));
+  } catch {
+    return [];
+  }
+}
+
+export function getKidsSnapshot(): Kid[] {
+  if (typeof window === 'undefined') return kids;
+
+  try {
+    const raw = window.localStorage.getItem(KIDS_STORAGE_KEY);
+    if (cachedSnapshot && raw === cachedStoredRaw) return cachedSnapshot;
+
+    cachedStoredRaw = raw;
+    cachedSnapshot = [...kids, ...parseStoredKids(raw)];
+    return cachedSnapshot;
+  } catch {
+    return kids;
+  }
+}
+
+export function getServerKidsSnapshot(): Kid[] {
+  return kids;
+}
+
+export function subscribeKids(onChange: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+
+  window.addEventListener('storage', onChange);
+  window.addEventListener(KIDS_CHANGED_EVENT, onChange);
+
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener(KIDS_CHANGED_EVENT, onChange);
+  };
+}
+
 export function getAllKids(): Kid[] {
-  return [...kids, ...readStoredKids()];
+  return getKidsSnapshot();
 }
 
 export function findKidById(id: string): Kid | undefined {
@@ -180,6 +224,7 @@ export function addStoredKid(kid: Kid): void {
     const stored = readStoredKids();
     stored.push(kid);
     window.localStorage.setItem(KIDS_STORAGE_KEY, JSON.stringify(stored));
+    window.dispatchEvent(new Event(KIDS_CHANGED_EVENT));
   } catch {
     // Si localStorage no está disponible, la app sigue funcionando con la base.
   }
