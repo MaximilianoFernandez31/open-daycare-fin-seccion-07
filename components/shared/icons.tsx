@@ -168,3 +168,11 @@ export function EditIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function CheckIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} strokeWidth={3} {...props}>
+      <path d="m20 6-11 11-5-5" />
+    </svg>
+  );
+}
