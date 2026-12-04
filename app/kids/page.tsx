@@ -1,7 +1,11 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { Suspense, useState, useSyncExternalStore } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
+  addStoredKid,
+  buildKid,
+  type AddKidFormValues,
   getKidsSnapshot,
   getServerKidsSnapshot,
   subscribeKids,
@@ -10,13 +14,41 @@ import { Sidebar } from '@/components/shared/Sidebar';
 import { MobileNav } from '@/components/shared/MobileNav';
 import { SearchIcon } from '@/components/shared/icons';
 import { KidCard } from '@/components/kids/KidCard';
+import { AddKidModal } from '@/components/kids/AddKidModal';
 
 function normalize(str: string): string {
   return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
+function AddKidModalController() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const isOpen = searchParams.get('add') === '1';
+
+  function closeAddModal() {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('add');
+    const queryString = params.toString();
+    router.replace(queryString ? `/kids?${queryString}` : '/kids', {
+      scroll: false,
+    });
+  }
+
+  function handleSave(values: AddKidFormValues) {
+    const existingIds = getKidsSnapshot().map((kid) => kid.id);
+    const kid = buildKid(values, existingIds);
+    addStoredKid(kid);
+    router.push(`/kids/${kid.id}`);
+  }
+
+  if (!isOpen) return null;
+
+  return <AddKidModal onClose={closeAddModal} onSave={handleSave} />;
+}
+
 export default function KidsPage() {
   const [query, setQuery] = useState('');
+  const router = useRouter();
   const allKids = useSyncExternalStore(
     subscribeKids,
     getKidsSnapshot,
@@ -42,8 +74,10 @@ export default function KidsPage() {
                 Niños
               </h1>
             </div>
-            <a
-              href="#"
+            <button
+              type="button"
+              onClick={() => router.push('/kids?add=1', { scroll: false })}
+              aria-haspopup="dialog"
               className="flex items-center gap-2 px-[18px] py-[11px] rounded-[14px] bg-gradient-to-b from-[#F4977E] to-[#EE8164] text-white font-extrabold text-[14.5px] shadow-[0_8px_18px_-8px_rgba(238,129,100,0.7)]"
             >
               <svg
@@ -59,7 +93,7 @@ export default function KidsPage() {
                 <path d="M12 5v14M5 12h14" />
               </svg>
               Agregar niño
-            </a>
+            </button>
           </div>
 
           <div className="flex items-center gap-[11px] bg-card border border-line rounded-[14px] px-4 py-3 mb-[22px]">
@@ -89,6 +123,10 @@ export default function KidsPage() {
           </div>
         </div>
       </main>
+
+      <Suspense fallback={null}>
+        <AddKidModalController />
+      </Suspense>
     </div>
   );
 }

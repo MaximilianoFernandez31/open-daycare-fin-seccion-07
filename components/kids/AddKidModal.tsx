@@ -188,7 +188,7 @@ export function AddKidModal({ onClose, onSave }: AddKidModalProps) {
                 updateValue('medicalNotes', event.target.value)
               }
               placeholder="Indicaciones, medicación, contactos…"
-              className={`${inputClassName} min-h-[90px] resize-y leading-relaxed`}
+              className={`${inputClassName} min-h-[90px] resize-y leading-[1.5]`}
             />
           </div>
         </div>
