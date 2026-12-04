@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { kids } from '@/app/_data/kids';
-import { getAllKids } from '@/app/_data/kids-store';
+import { useState, useSyncExternalStore } from 'react';
+import {
+  getKidsSnapshot,
+  getServerKidsSnapshot,
+  subscribeKids,
+} from '@/app/_data/kids-store';
 import { Sidebar } from '@/components/shared/Sidebar';
 import { MobileNav } from '@/components/shared/MobileNav';
 import { SearchIcon } from '@/components/shared/icons';
@@ -14,11 +17,11 @@ function normalize(str: string): string {
 
 export default function KidsPage() {
   const [query, setQuery] = useState('');
-  const [allKids, setAllKids] = useState(kids);
-
-  useEffect(() => {
-    setAllKids(getAllKids());
-  }, []);
+  const allKids = useSyncExternalStore(
+    subscribeKids,
+    getKidsSnapshot,
+    getServerKidsSnapshot
+  );
 
   const filtered = allKids.filter((kid) =>
     normalize(kid.fullName).includes(normalize(query))
