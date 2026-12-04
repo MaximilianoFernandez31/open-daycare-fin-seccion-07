@@ -1,6 +1,6 @@
 # SPEC 03 — Login y activación de cuenta (calco de login.dc.html + activar-cuenta.dc.html)
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** Spec 01 (layout global, fuentes Fredoka/Nunito, tokens CSS e iconos compartidos)
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar las páginas standalone `/login` y `/activate-account` como calco visual de sus templates, sin autenticación real, sin selector de rol y con navegación cruzada entre ambas.
