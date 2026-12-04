@@ -13,5 +13,12 @@
         "PATH": "/Users/strider/.nvm/versions/node/v22.20.0/bin:/usr/local/bin:/usr/bin:/bin"
       }
     }
-  }
+  },
+"permiso"  : {
+   "directorio_externo"  : {
+     "/tmp/**"  :  "  permitir  " 
+  },
+   "bash"  :  "  permitir  " 
+} 
+
 }
