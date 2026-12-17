@@ -1,10 +1,17 @@
-import { kids, type AllergyType, type Kid } from '@/app/_data/kids';
+import {
+  kids,
+  type AllergyType,
+  type Kid,
+  type LinkedParent,
+} from '@/app/_data/kids';
 
 export const KIDS_STORAGE_KEY = 'opendaycare:kids:v1';
+export const LINKED_PARENTS_STORAGE_KEY = 'opendaycare:linked-parents:v1';
 
 const KIDS_CHANGED_EVENT = 'opendaycare:kids:changed';
 
 let cachedStoredRaw: string | null = null;
+let cachedParentsRaw: string | null = null;
 let cachedSnapshot: Kid[] | null = null;
 
 export interface AddKidFormValues {
@@ -14,6 +21,16 @@ export interface AddKidFormValues {
   allergiesText: string;
   medicalNotes: string;
 }
+
+export type ParentRelation = 'Mamá' | 'Papá' | 'Tutor/a';
+
+export interface LinkParentFormValues {
+  name: string;
+  email: string;
+  relation: ParentRelation;
+}
+
+type LinkedParentsOverlay = Record<string, LinkedParent[]>;
 
 const MONTH_ABBREVIATIONS = [
   'ene',
@@ -38,6 +55,9 @@ const AVATAR_PALETTE = [
   { bg: '#F4DC8E', color: '#9A7B1E' },
   { bg: '#F4C9A9', color: '#C5642F' },
 ];
+
+// Alfabeto sin caracteres ambiguos (0/O, 1/I).
+const INVITE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 const ALLERGY_KEYWORDS: { keyword: string; type: AllergyType }[] = [
   { keyword: 'mani', type: 'peanut' },
@@ -110,6 +130,37 @@ export function parseAllergies(text: string): AllergyType[] {
   return Array.from(new Set(found));
 }
 
+export function buildInviteCode(seed: string): string {
+  let hash = 7;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 37 + seed.charCodeAt(i)) % 1000003;
+  }
+
+  let code = '';
+  let value = hash;
+  for (let i = 0; i < 5; i += 1) {
+    value = (value * 31 + i + 1) % 1000003;
+    code += INVITE_ALPHABET[value % INVITE_ALPHABET.length];
+  }
+  return code;
+}
+
+export function createInvitedParent(
+  values: LinkParentFormValues
+): LinkedParent {
+  const name = values.name.trim().replace(/\s+/g, ' ');
+  const avatar = AVATAR_PALETTE[hashIndex(normalizeText(name), AVATAR_PALETTE.length)];
+
+  return {
+    name,
+    initial: name.charAt(0).toUpperCase(),
+    role: values.relation,
+    status: 'pending',
+    avatarBg: avatar.bg,
+    avatarColor: avatar.color,
+  };
+}
+
 function splitName(fullName: string): { firstName: string; lastName: string } {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
   const firstName = parts[0] ?? '';
@@ -178,15 +229,71 @@ export function readStoredKids(): Kid[] {
   }
 }
 
+function parseStoredParents(raw: string | null): LinkedParentsOverlay {
+  if (!raw) return {};
+
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {};
+    }
+
+    const overlay: LinkedParentsOverlay = {};
+    for (const [kidId, parents] of Object.entries(parsed)) {
+      if (Array.isArray(parents)) {
+        overlay[kidId] = parents as LinkedParent[];
+      }
+    }
+    return overlay;
+  } catch {
+    return {};
+  }
+}
+
+export function readStoredParents(): LinkedParentsOverlay {
+  if (typeof window === 'undefined') return {};
+
+  try {
+    return parseStoredParents(
+      window.localStorage.getItem(LINKED_PARENTS_STORAGE_KEY)
+    );
+  } catch {
+    return {};
+  }
+}
+
+function mergeLinkedParents(
+  baseKids: Kid[],
+  overlay: LinkedParentsOverlay
+): Kid[] {
+  return baseKids.map((kid) => {
+    const extraParents = overlay[kid.id];
+    if (!extraParents || extraParents.length === 0) return kid;
+
+    return { ...kid, linkedParents: [...kid.linkedParents, ...extraParents] };
+  });
+}
+
 export function getKidsSnapshot(): Kid[] {
   if (typeof window === 'undefined') return kids;
 
   try {
     const raw = window.localStorage.getItem(KIDS_STORAGE_KEY);
-    if (cachedSnapshot && raw === cachedStoredRaw) return cachedSnapshot;
+    const parentsRaw = window.localStorage.getItem(LINKED_PARENTS_STORAGE_KEY);
+    if (
+      cachedSnapshot &&
+      raw === cachedStoredRaw &&
+      parentsRaw === cachedParentsRaw
+    ) {
+      return cachedSnapshot;
+    }
 
     cachedStoredRaw = raw;
-    cachedSnapshot = [...kids, ...parseStoredKids(raw)];
+    cachedParentsRaw = parentsRaw;
+    cachedSnapshot = mergeLinkedParents(
+      [...kids, ...parseStoredKids(raw)],
+      parseStoredParents(parentsRaw)
+    );
     return cachedSnapshot;
   } catch {
     return kids;
@@ -227,5 +334,21 @@ export function addStoredKid(kid: Kid): void {
     window.dispatchEvent(new Event(KIDS_CHANGED_EVENT));
   } catch {
     // Si localStorage no está disponible, la app sigue funcionando con la base.
+  }
+}
+
+export function addLinkedParent(kidId: string, parent: LinkedParent): void {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const overlay = readStoredParents();
+    overlay[kidId] = [...(overlay[kidId] ?? []), parent];
+    window.localStorage.setItem(
+      LINKED_PARENTS_STORAGE_KEY,
+      JSON.stringify(overlay)
+    );
+    window.dispatchEvent(new Event(KIDS_CHANGED_EVENT));
+  } catch {
+    // Si localStorage no está disponible, la app sigue funcionando sin persistir.
   }
 }

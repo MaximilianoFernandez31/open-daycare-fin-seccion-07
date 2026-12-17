@@ -19,10 +19,12 @@ export function KidCard({ kid }: KidCardProps) {
   const noParents = kid.linkedParents.length === 0;
 
   return (
-    <Link
-      href={`/kids/${kid.id}`}
-      className="kid-card-hover flex items-center gap-[14px] min-w-0 bg-card border border-line rounded-[18px] px-4 py-4 shadow-[0_4px_14px_-12px_rgba(120,90,60,0.5)] transition-[transform,border-color] duration-150 hover:border-[#F2A78E]"
-    >
+    <div className="kid-card-hover relative flex items-center gap-[14px] min-w-0 bg-card border border-line rounded-[18px] px-4 py-4 shadow-[0_4px_14px_-12px_rgba(120,90,60,0.5)] transition-[transform,border-color] duration-150 hover:border-[#F2A78E]">
+      <Link
+        href={`/kids/${kid.id}`}
+        aria-label={`Ver perfil de ${kid.fullName}`}
+        className="absolute inset-0 rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A78E]"
+      />
       <div
         className="w-12 h-12 rounded-full font-head font-semibold text-[19px] flex items-center justify-center shrink-0"
         style={{ background: kid.avatarBg, color: kid.avatarColor }}
@@ -47,15 +49,19 @@ export function KidCard({ kid }: KidCardProps) {
           </span>
         )}
         {noParents ? (
-          <span className="text-[11px] font-extrabold px-[9px] py-[5px] rounded-full whitespace-nowrap bg-[#F9D2DE] text-[#C56486]">
+          <Link
+            href={`/kids/${kid.id}?link-parent=1`}
+            scroll={false}
+            className="relative z-10 text-[11px] font-extrabold px-[9px] py-[5px] rounded-full whitespace-nowrap bg-[#F9D2DE] text-[#C56486]"
+          >
             VINCULAR
-          </span>
+          </Link>
         ) : (
           !hasAllergies && (
             <ChevronRightIcon className="w-[18px] h-[18px] text-[#CBB89F]" />
           )
         )}
       </div>
-    </Link>
+    </div>
   );
 }

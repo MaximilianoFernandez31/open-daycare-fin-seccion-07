@@ -1,16 +1,20 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { Suspense, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   type Kid,
   PARENT_STATUS_BADGE,
   PARENT_STATUS_LABEL,
 } from '@/app/_data/kids';
 import {
+  addLinkedParent,
+  createInvitedParent,
   getKidsSnapshot,
   getServerKidsSnapshot,
   subscribeKids,
+  type LinkParentFormValues,
 } from '@/app/_data/kids-store';
 import { Sidebar } from '@/components/shared/Sidebar';
 import { MobileNav } from '@/components/shared/MobileNav';
@@ -19,6 +23,7 @@ import {
   AlertTriangleIcon,
   EditIcon,
 } from '@/components/shared/icons';
+import { LinkParentModal } from '@/components/kids/LinkParentModal';
 
 const subscribeNoop = () => () => {};
 const getClientSnapshot = () => true;
@@ -57,6 +62,37 @@ function KidNotFound() {
         </div>
       </main>
     </div>
+  );
+}
+
+interface LinkParentModalControllerProps {
+  kid: Kid;
+}
+
+function LinkParentModalController({ kid }: LinkParentModalControllerProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const isOpen = searchParams.get('link-parent') === '1';
+
+  function closeModal() {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('link-parent');
+    const queryString = params.toString();
+    router.replace(
+      queryString ? `/kids/${kid.id}?${queryString}` : `/kids/${kid.id}`,
+      { scroll: false }
+    );
+  }
+
+  function handleInvite(values: LinkParentFormValues) {
+    addLinkedParent(kid.id, createInvitedParent(values));
+    closeModal();
+  }
+
+  if (!isOpen) return null;
+
+  return (
+    <LinkParentModal kid={kid} onClose={closeModal} onInvite={handleInvite} />
   );
 }
 
@@ -224,8 +260,9 @@ export function KidProfile({ id, initialKid }: KidProfileProps) {
                       </span>
                     </div>
                   ))}
-                  <a
-                    href="#"
+                  <Link
+                    href={`/kids/${kid.id}?link-parent=1`}
+                    scroll={false}
                     className="flex items-center gap-[12px] pt-2"
                   >
                     <span className="w-10 h-10 rounded-full border-[1.5px] border-dashed border-[#D8CBBA] flex items-center justify-center text-[#B0A290]">
@@ -245,13 +282,17 @@ export function KidProfile({ id, initialKid }: KidProfileProps) {
                     <span className="font-extrabold text-[14.5px] text-[#C5503A]">
                       Vincular otro padre
                     </span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </main>
+
+      <Suspense fallback={null}>
+        <LinkParentModalController kid={kid} />
+      </Suspense>
     </div>
   );
 }
