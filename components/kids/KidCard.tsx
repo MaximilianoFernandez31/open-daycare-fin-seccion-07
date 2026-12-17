@@ -37,20 +37,25 @@ export function KidCard({ kid }: KidCardProps) {
           {kid.age} años · {parentsLabel}
         </div>
       </div>
-      {hasAllergies ? (
-        <span
-          className="flex-none text-[11px] font-extrabold px-[9px] py-[5px] rounded-full"
-          style={{ background: badge.bg, color: badge.color }}
-        >
-          {ALLERGY_LABEL[firstAllergy]}
-        </span>
-      ) : noParents ? (
-        <span className="flex-none text-[11px] font-extrabold px-[9px] py-[5px] rounded-full bg-[#F9D2DE] text-[#C56486]">
-          VINCULAR
-        </span>
-      ) : (
-        <ChevronRightIcon className="flex-none w-[18px] h-[18px] text-[#CBB89F]" />
-      )}
+      <div className="flex flex-none items-center gap-2">
+        {hasAllergies && (
+          <span
+            className="text-[11px] font-extrabold px-[9px] py-[5px] rounded-full whitespace-nowrap"
+            style={{ background: badge.bg, color: badge.color }}
+          >
+            {ALLERGY_LABEL[firstAllergy]}
+          </span>
+        )}
+        {noParents ? (
+          <span className="text-[11px] font-extrabold px-[9px] py-[5px] rounded-full whitespace-nowrap bg-[#F9D2DE] text-[#C56486]">
+            VINCULAR
+          </span>
+        ) : (
+          !hasAllergies && (
+            <ChevronRightIcon className="w-[18px] h-[18px] text-[#CBB89F]" />
+          )
+        )}
+      </div>
     </Link>
   );
 }
