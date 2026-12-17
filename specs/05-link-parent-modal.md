@@ -1,6 +1,6 @@
 # SPEC 05 — Modal "Vincular padre" en el perfil del niño (calco de vincular-padre.dc.html)
 
-> **Estado:** Borrador
+> **Estado:** Approved
 > **Depende de:** Spec 02 (perfil `/kids/[id]` y modelo `LinkedParent`), Spec 04 (patrón de modal con parámetro en URL y `kids-store`)
 > **Fecha:** 2026-12-17
 > **Objetivo:** Implementar un modal "Vincular padre" sobre `/kids/[id]` que replique `references/pantallas/vincular-padre.dc.html` y persista al padre invitado como `PENDIENTE` para verlo en el perfil.
