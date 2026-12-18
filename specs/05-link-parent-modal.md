@@ -1,6 +1,6 @@
 # SPEC 05 — Modal "Vincular padre" en el perfil del niño (calco de vincular-padre.dc.html)
 
-> **Estado:** Approved
+> **Estado:** Implementado
 > **Depende de:** Spec 02 (perfil `/kids/[id]` y modelo `LinkedParent`), Spec 04 (patrón de modal con parámetro en URL y `kids-store`)
 > **Fecha:** 2026-12-17
 > **Objetivo:** Implementar un modal "Vincular padre" sobre `/kids/[id]` que replique `references/pantallas/vincular-padre.dc.html` y persista al padre invitado como `PENDIENTE` para verlo en el perfil.
@@ -97,33 +97,33 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] `Vincular otro padre` en `/kids/mateo-fernandez` abre el modal y agrega `?link-parent=1` a la URL.
-- [ ] Cerrar el modal con el botón X quita `?link-parent=1` de la URL y vuelve al perfil sin cambios.
-- [ ] Cargar `/kids/mateo-fernandez?link-parent=1` directamente abre el modal.
-- [ ] Back del navegador cierra el modal y refresh con el parámetro lo mantiene abierto.
-- [ ] El modal muestra el título `Vincular padre` y el subtítulo `a Mateo Fernández`.
-- [ ] El modal replica la referencia: overlay oscuro, tarjeta `max-width:480px`, fondo `#FBF4EC`, borde `#ECE0D0`, radio 24px y sombra.
-- [ ] El modal muestra el banner azul con el texto dinámico del niño (`Solo verá el feed de Mateo.`).
-- [ ] El modal muestra los campos `NOMBRE DEL PADRE/MADRE` y `EMAIL` con sus placeholders de la referencia.
-- [ ] El selector de parentesco muestra `Mamá` seleccionado por defecto, y `Mamá`, `Papá` y `Tutor/a` son clicables con los estilos activo/inactivo de la referencia.
-- [ ] La caja `CÓDIGO DE INVITACIÓN` muestra un código de 5 caracteres y el texto `Vence en 7 días`.
-- [ ] El código de invitación es el mismo para el mismo niño al cerrar y reabrir el modal.
-- [ ] El botón `Enviar invitación` tiene el gradiente, ícono y sombra de la referencia.
-- [ ] Enviar con nombre vacío muestra un error inline y no cierra el modal.
-- [ ] Enviar con email vacío o con formato inválido (`correo`, `a@b`) muestra un error inline y no cierra el modal.
-- [ ] Enviar con nombre y email válidos cierra el modal y el perfil muestra al padre nuevo con badge `PENDIENTE` y subtítulo `{rol} · invitación enviada`.
-- [ ] El rol del padre agregado coincide con el parentesco elegido (`Mamá`, `Papá` o `Tutor/a`).
-- [ ] El padre agregado aparece con inicial mayúscula y avatar de la paleta existente.
-- [ ] Al recargar el perfil, el padre agregado sigue visible.
-- [ ] El email ingresado no se guarda en `localStorage`.
-- [ ] La clave `opendaycare:linked-parents:v1` contiene solo los padres agregados por `kidId`, y los 8 niños mock siguen intactos.
-- [ ] Vincular un padre a un niño creado desde `Agregar niño` funciona y persiste igual.
-- [ ] Click en el badge `VINCULAR` de una tarjeta sin padres en `/kids` (ej. Valentina Soto) navega a `/kids/[id]?link-parent=1` con el modal abierto.
-- [ ] Click en el resto de la tarjeta en `/kids` navega al perfil sin modal.
-- [ ] Los links `Volver a Niños` y `Resumen del día` no se rompen con la reestructuración de la tarjeta.
-- [ ] No hay advertencias de hidratación ni errores en la consola al usar el modal.
-- [ ] `npm run lint` pasa sin errores.
-- [ ] `npx tsc --noEmit` pasa sin errores.
+- [x] `Vincular otro padre` en `/kids/mateo-fernandez` abre el modal y agrega `?link-parent=1` a la URL.
+- [x] Cerrar el modal con el botón X quita `?link-parent=1` de la URL y vuelve al perfil sin cambios.
+- [x] Cargar `/kids/mateo-fernandez?link-parent=1` directamente abre el modal.
+- [x] Back del navegador cierra el modal y refresh con el parámetro lo mantiene abierto.
+- [x] El modal muestra el título `Vincular padre` y el subtítulo `a Mateo Fernández`.
+- [x] El modal replica la referencia: overlay oscuro, tarjeta `max-width:480px`, fondo `#FBF4EC`, borde `#ECE0D0`, radio 24px y sombra.
+- [x] El modal muestra el banner azul con el texto dinámico del niño (`Solo verá el feed de Mateo.`).
+- [x] El modal muestra los campos `NOMBRE DEL PADRE/MADRE` y `EMAIL` con sus placeholders de la referencia.
+- [x] El selector de parentesco muestra `Mamá` seleccionado por defecto, y `Mamá`, `Papá` y `Tutor/a` son clicables con los estilos activo/inactivo de la referencia.
+- [x] La caja `CÓDIGO DE INVITACIÓN` muestra un código de 5 caracteres y el texto `Vence en 7 días`.
+- [x] El código de invitación es el mismo para el mismo niño al cerrar y reabrir el modal.
+- [x] El botón `Enviar invitación` tiene el gradiente, ícono y sombra de la referencia.
+- [x] Enviar con nombre vacío muestra un error inline y no cierra el modal.
+- [x] Enviar con email vacío o con formato inválido (`correo`, `a@b`) muestra un error inline y no cierra el modal.
+- [x] Enviar con nombre y email válidos cierra el modal y el perfil muestra al padre nuevo con badge `PENDIENTE` y subtítulo `{rol} · invitación enviada`.
+- [x] El rol del padre agregado coincide con el parentesco elegido (`Mamá`, `Papá` o `Tutor/a`).
+- [x] El padre agregado aparece con inicial mayúscula y avatar de la paleta existente.
+- [x] Al recargar el perfil, el padre agregado sigue visible.
+- [x] El email ingresado no se guarda en `localStorage`.
+- [x] La clave `opendaycare:linked-parents:v1` contiene solo los padres agregados por `kidId`, y los 8 niños mock siguen intactos.
+- [x] Vincular un padre a un niño creado desde `Agregar niño` funciona y persiste igual.
+- [x] Click en el badge `VINCULAR` de una tarjeta sin padres en `/kids` (ej. Valentina Soto) navega a `/kids/[id]?link-parent=1` con el modal abierto.
+- [x] Click en el resto de la tarjeta en `/kids` navega al perfil sin modal.
+- [x] Los links `Volver a Niños` y `Resumen del día` no se rompen con la reestructuración de la tarjeta.
+- [x] No hay advertencias de hidratación ni errores en la consola al usar el modal.
+- [x] `npm run lint` pasa sin errores.
+- [x] `npx tsc --noEmit` pasa sin errores.
 
 ## Decisions
 
