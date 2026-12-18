@@ -102,7 +102,7 @@ export function CreatePostModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center px-6 py-10 bg-[#3F362E]/45">
+    <div className="fixed inset-0 z-50 flex items-start justify-center px-6 py-10 bg-[#3F362E]/45 overflow-y-auto">
       <form
         onSubmit={handleSubmit}
         role="dialog"

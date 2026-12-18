@@ -18,7 +18,13 @@ const navIcon: Record<NavIcon, typeof HomeIcon> = {
   user: UserIcon,
 };
 
-export function SidebarContent({ pathname }: { pathname?: string }) {
+export function SidebarContent({
+  pathname,
+  onNavigate,
+}: {
+  pathname?: string;
+  onNavigate?: () => void;
+}) {
   const items = pathname ? getActiveNav(pathname) : [];
 
   return (
@@ -37,13 +43,14 @@ export function SidebarContent({ pathname }: { pathname?: string }) {
         </span>
       </Link>
 
-      <a
-        href="#"
+      <Link
+        href="/?new-post=1"
+        onClick={onNavigate}
         className="flex items-center justify-center gap-2 w-full p-3 rounded-[14px] text-white font-extrabold text-[14.5px] mb-[18px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] shadow-[0_8px_18px_-8px_rgba(238,129,100,0.75)]"
       >
         <PlusIcon className="w-[17px] h-[17px]" />
         Nueva publicación
-      </a>
+      </Link>
 
       <nav className="flex flex-col gap-1 flex-1">
         {items.map((item) => {
@@ -52,6 +59,7 @@ export function SidebarContent({ pathname }: { pathname?: string }) {
             <Link
               key={item.label}
               href={item.href}
+              onClick={onNavigate}
               className={
                 'flex items-center gap-3 py-[11px] px-3 rounded-[12px] text-[14.5px] ' +
                 (item.active

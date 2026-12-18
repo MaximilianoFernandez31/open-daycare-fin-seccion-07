@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import { Sidebar } from "@/components/shared/Sidebar";
 import { MobileNav } from "@/components/shared/MobileNav";
 import { FeedHeader } from "@/components/home/FeedHeader";
 import { Composer } from "@/components/home/Composer";
 import { FeedDivider } from "@/components/home/FeedDivider";
 import { FeedList } from "@/components/home/FeedList";
+import { CreatePostController } from "@/components/home/CreatePostController";
 
 export default function Home() {
   return (
@@ -18,6 +20,10 @@ export default function Home() {
           <FeedList />
         </div>
       </main>
+
+      <Suspense fallback={null}>
+        <CreatePostController />
+      </Suspense>
     </div>
   );
 }
