@@ -1,11 +1,52 @@
-export type PostType = "achievement" | "activity" | "announcement";
+export type PostType =
+  | "food"
+  | "nap"
+  | "activity"
+  | "achievement"
+  | "mood"
+  | "photo"
+  | "announcement";
 export type NavIcon = "home" | "kids" | "bell" | "user";
 
 // Visual labels (Spanish) per type — data is in English, UI in Spanish.
 export const POST_TYPE_LABEL: Record<PostType, string> = {
-  achievement: "LOGRO",
+  food: "COMIDA",
+  nap: "SIESTA",
   activity: "ACTIVIDAD",
+  achievement: "LOGRO",
+  mood: "ÁNIMO",
+  photo: "FOTO",
   announcement: "ANUNCIO",
+};
+
+export const POST_TYPE_CHIP_LABEL: Record<PostType, string> = {
+  food: "Comida",
+  nap: "Siesta",
+  activity: "Actividad",
+  achievement: "Logro",
+  mood: "Ánimo",
+  photo: "Foto",
+  announcement: "Anuncio",
+};
+
+export const POST_TYPE_BADGE: Record<PostType, { bg: string; color: string }> = {
+  food: { bg: "#F4DC8E", color: "#9A7B1E" },
+  nap: { bg: "#E7DCF6", color: "#7B5FC0" },
+  activity: { bg: "#C7E7F1", color: "#2E89A6" },
+  achievement: { bg: "#CFEBD8", color: "#3E9B6C" },
+  mood: { bg: "#F9D2DE", color: "#C56486" },
+  photo: { bg: "#FBD8CC", color: "#D9684A" },
+  announcement: { bg: "#CCD8F4", color: "#4E72C8" },
+};
+
+export const POST_TYPE_SOLID: Record<PostType, { bg: string; color: string }> = {
+  food: { bg: "#9A7B1E", color: "#FFFFFF" },
+  nap: { bg: "#7B5FC0", color: "#FFFFFF" },
+  activity: { bg: "#2E89A6", color: "#FFFFFF" },
+  achievement: { bg: "#3E9B6C", color: "#FFFFFF" },
+  mood: { bg: "#C56486", color: "#FFFFFF" },
+  photo: { bg: "#D9684A", color: "#FFFFFF" },
+  announcement: { bg: "#4E72C8", color: "#FFFFFF" },
 };
 
 export interface FeedPost {
@@ -20,7 +61,7 @@ export interface FeedPost {
   type: PostType;
   audience: string; // "familia de Mateo" | "toda la sala"
   text: string;
-  photoPlaceholder?: { label: string }; // "Foto · pintando con témperas"
+  photoPlaceholders?: { label: string }[];
   hearts: number;
   comments: number;
 }
@@ -89,7 +130,7 @@ export const posts: FeedPost[] = [
     type: "activity",
     audience: "familia de Mateo",
     text: "Pintamos con témperas esta mañana. Mateo eligió el azul para todo y se concentró un montón mezclando colores.",
-    photoPlaceholder: { label: "Foto · pintando con témperas" },
+    photoPlaceholders: [{ label: "Foto · pintando con témperas" }],
     hearts: 5,
     comments: 2,
   },

@@ -1,6 +1,6 @@
 import {
   type FeedPost,
-  type PostType,
+  POST_TYPE_BADGE,
   POST_TYPE_LABEL,
 } from '@/app/_data/mock';
 import {
@@ -10,29 +10,8 @@ import {
 } from '@/components/shared/icons';
 import { PhotoPlaceholder } from '@/components/home/PhotoPlaceholder';
 
-const BADGE: Record<
-  PostType,
-  { container: string; dot: string; text: string }
-> = {
-  achievement: {
-    container: 'bg-[#CFEBD8]',
-    dot: 'bg-achievement',
-    text: 'text-achievement',
-  },
-  activity: {
-    container: 'bg-[#C7E7F1]',
-    dot: 'bg-staff',
-    text: 'text-staff',
-  },
-  announcement: {
-    container: 'bg-[#CCD8F4]',
-    dot: 'bg-announcement',
-    text: 'text-announcement',
-  },
-};
-
 export function PostCard({ post }: { post: FeedPost }) {
-  const badge = BADGE[post.type];
+  const badge = POST_TYPE_BADGE[post.type];
   return (
     <article className="bg-card border border-line rounded-[20px] py-5 px-[22px] shadow-[0_4px_16px_-12px_rgba(120,90,60,0.5)]">
       <div className="flex items-center gap-3 mb-[14px]">
@@ -56,11 +35,16 @@ export function PostCard({ post }: { post: FeedPost }) {
           </div>
         </div>
         <div
-          className={`flex items-center gap-[7px] py-[6px] px-3 rounded-full ${badge.container}`}
+          className="flex items-center gap-[7px] py-[6px] px-3 rounded-full"
+          style={{ backgroundColor: badge.bg }}
         >
-          <span className={`w-2 h-2 rounded-full ${badge.dot}`} />
           <span
-            className={`text-[12px] font-extrabold tracking-[0.5px] ${badge.text}`}
+            className="w-2 h-2 rounded-full"
+            style={{ backgroundColor: badge.color }}
+          />
+          <span
+            className="text-[12px] font-extrabold tracking-[0.5px]"
+            style={{ color: badge.color }}
           >
             {POST_TYPE_LABEL[post.type]}
           </span>
@@ -75,9 +59,9 @@ export function PostCard({ post }: { post: FeedPost }) {
         {post.text}
       </p>
 
-      {post.photoPlaceholder && (
-        <PhotoPlaceholder label={post.photoPlaceholder.label} />
-      )}
+      {post.photoPlaceholders?.map((photo, index) => (
+        <PhotoPlaceholder key={index} label={photo.label} />
+      ))}
 
       <div className="flex items-center gap-[18px] mt-4 pt-[14px] border-t border-[#F0E6D8]">
         <span className="flex items-center gap-[7px] text-[#E0654A] font-bold text-[14px]">
