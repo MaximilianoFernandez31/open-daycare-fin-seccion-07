@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "lsp": true,
   "mcp": {
     "playwright": {
       "type": "local",
@@ -9,6 +10,12 @@
         "@playwright/mcp@latest"
       ],
       "enabled": true
+    }
+  },
+  "references": {
+    "docs": {
+      "path": "../07-DB-Schema",
+      "description": "Esquema de base de datos"
     }
   },
 "permission": {

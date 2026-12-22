@@ -8,35 +8,45 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Commands
+## Comandos
 
-- `npm run dev` — dev server at http://localhost:3000
-- `npm run lint` — runs `eslint` (flat config, ESLint 9). This is **not** `next lint`; don't run `next lint`.
-- Typecheck: `npx tsc --noEmit` (there is no `typecheck` script).
-- No test framework is configured — don't invent test commands.
+- `npm run dev` — servidor de desarrollo en http://localhost:3000
+- `npm run lint` — ejecuta `eslint` (flat config, ESLint 9). **No** es `next lint`; no ejecutes `next lint`.
+- Typecheck: `npx tsc --noEmit` (no existe el script `typecheck`).
+- No hay framework de tests configurado — no inventes comandos de test.
 
-## Stack notes
+## Notas del stack
 
 - Next.js 16.2.10 (App Router) + React 19.2.4. TypeScript strict, `noEmit`, `moduleResolution: bundler`.
-- Path alias `@/*` maps to the repo root (`./*`), not `src/`.
-- Tailwind CSS v4: configured inline via `@import "tailwindcss"` + `@theme` in `app/globals.css` and the `@tailwindcss/postcss` plugin. There is **no** `tailwind.config.ts`; do not create one.
+- Alias de rutas `@/*` apunta a la raíz del repo (`./*`), no a `src/`.
+- Tailwind CSS v4: se configura inline con `@import "tailwindcss"` + `@theme` en `app/globals.css` y el plugin `@tailwindcss/postcss`. **No** hay `tailwind.config.ts`; no lo crees.
 
-## Project context
+## Contexto del proyecto
 
-- `open-daycare`: a Spanish-language daycare management app (staff + family/parent flows). UI copy is in Spanish.
-- `app/page.tsx` is still the default create-next-app scaffold — the real UI has not been built yet.
-- `references/pantallas/*.dc.html` are the design source of truth for each screen; open `references/pantallas/index.dc.html` for the catalog of 15 screens. `references/screenshots/*.png` are rendered previews. Implement against these: fonts are Fredoka (headings) + Nunito (body) on a warm palette (background `#f6ecdf`, accent `#d9583c`/`#f2937a`, staff blue `#2e89a6`, family purple `#7b5fc0`).
+- `open-daycare`: app de gestión de guardería en español (flujos de personal y de familia). Los textos de la UI están en español.
+- `app/page.tsx` sigue siendo el scaffold por defecto de create-next-app — la UI real aún no se ha construido.
+- `references/pantallas/*.dc.html` son la fuente de verdad de diseño de cada pantalla; abre `references/pantallas/index.dc.html` para el catálogo de 15 pantallas. `references/screenshots/*.png` son previews renderizadas. Implementa según estas referencias: tipografías Fredoka (títulos) + Nunito (cuerpo) sobre una paleta cálida (fondo `#f6ecdf`, acento `#d9583c`/`#f2937a`, azul de personal `#2e89a6`, morado de familia `#7b5fc0`).
+
+## Supabase
+
+- Backend: Supabase (Postgres, Auth, RLS, Edge Functions). Las credenciales viven en `.env` (ver `.env.template`); nunca las commitees.
+- Referencia del esquema de BD: `../07-DB-Schema/opendaycare-database-schema.md` (registrada como referencia `docs` en `opencode.json`).
+- Skills (instaladas desde `supabase/agent-skills`, registradas en `skills-lock.json`):
+  - `supabase` — cárgala para CUALQUIER tarea que involucre Supabase: librerías cliente (`supabase-js`, `@supabase/ssr`), auth/sesiones, RLS, migraciones, Edge Functions, extensiones, depuración de errores o lectura de logs.
+  - `supabase-postgres-best-practices` — cárgala ANTES de escribir o cambiar cualquier cosa que viva en Postgres: tablas, columnas, diseño de esquema, migraciones, políticas RLS, índices, triggers, funciones, pg_cron/pgmq, pgvector, y al diagnosticar consultas lentas o timeouts.
+- Verifica los cambios contra el changelog/documentación actual de Supabase (vía Context7 o `supabase_search_docs`) antes de fiarte de tus datos de entrenamiento.
 
 ## MCPs
 
-- Playwright: screenshots and any Playwright output go in `.playwright-mcp/` (gitignored).
-- Context7: use it to fetch current framework docs instead of relying on training data.
+- Playwright: las capturas y cualquier salida de Playwright van en `.playwright-mcp/` (gitignored).
+- Context7: úsalo para obtener la documentación actual de frameworks en lugar de fiarte de tus datos de entrenamiento.
+- Supabase: usa las herramientas MCP de Supabase para operaciones del proyecto (cambios de esquema, SQL, logs, advisors). Aplica migraciones con `apply_migration`, no con DDL ad-hoc.
 
-## Agents
+## Agentes
 
-- `spec-verifier`: Verifies acceptance criteria of a spec file. Reviews implementation against each criterion, fixes code/spec issues found, and marks checkboxes. Uses Playwright MCP with vision to compare screenshots against references, and Context7 MCP to validate Next.js best practices.
+- `spec-verifier`: Verifica los criterios de aceptación de un archivo de spec. Revisa la implementación contra cada criterio, corrige los problemas de código/spec encontrados y marca las casillas. Usa el MCP de Playwright con visión para comparar capturas contra las referencias, y el MCP de Context7 para validar buenas prácticas de Next.js.
 
-## Spec Driven Development - Skills
+## Desarrollo dirigido por specs - Skills
 
 - /spec Usaremos esta habilidad para crear las especificaciones.
 - /spec-impl Usaremos esta skill para hacer las implementaciones.
