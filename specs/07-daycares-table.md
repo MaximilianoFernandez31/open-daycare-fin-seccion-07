@@ -58,17 +58,17 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] `public.daycares` existe en el proyecto Supabase.
-- [ ] La tabla tiene exactamente las columnas `id`, `name` y `created_at`, con tipos `uuid`, `text` y `timestamptz`.
-- [ ] `id` es PK con default `gen_random_uuid()`.
-- [ ] `created_at` es `NOT NULL` con default `now()`.
-- [ ] `name` es `NOT NULL` y existe el constraint `daycares_name_check` con la expresión `length(trim(name)) > 0`.
-- [ ] `name` no tiene constraint `UNIQUE`.
-- [ ] `daycares` tiene RLS habilitado (`relrowsecurity = true`).
-- [ ] `daycares` no tiene políticas y tiene 0 filas.
-- [ ] `list_migrations` incluye la migración `create_daycares`.
-- [ ] Existe `supabase/migrations/<version>_create_daycares.sql` cuyo `<version>` coincide con el de la migración remota y cuyo SQL coincide con el aplicado.
-- [ ] Los advisors de seguridad no reportan nada nuevo inesperado (el aviso de RLS sin políticas es esperado y aceptado).
+- [x] `public.daycares` existe en el proyecto Supabase.
+- [x] La tabla tiene exactamente las columnas `id`, `name` y `created_at`, con tipos `uuid`, `text` y `timestamptz`.
+- [x] `id` es PK con default `gen_random_uuid()`.
+- [x] `created_at` es `NOT NULL` con default `now()`.
+- [x] `name` es `NOT NULL` y existe el constraint `daycares_name_check` con la expresión `length(trim(name)) > 0`.
+- [x] `name` no tiene constraint `UNIQUE`.
+- [x] `daycares` tiene RLS habilitado (`relrowsecurity = true`).
+- [x] `daycares` no tiene políticas y tiene 0 filas.
+- [x] `list_migrations` incluye la migración `create_daycares`.
+- [x] Existe `supabase/migrations/<version>_create_daycares.sql` cuyo `<version>` coincide con el de la migración remota y cuyo SQL coincide con el aplicado.
+- [x] Los advisors de seguridad no reportan nada nuevo inesperado (el aviso de RLS sin políticas es esperado y aceptado).
 
 ## Decisions
 
