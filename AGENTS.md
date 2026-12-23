@@ -35,12 +35,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - `supabase` — cárgala para CUALQUIER tarea que involucre Supabase: librerías cliente (`supabase-js`, `@supabase/ssr`), auth/sesiones, RLS, migraciones, Edge Functions, extensiones, depuración de errores o lectura de logs.
   - `supabase-postgres-best-practices` — cárgala ANTES de escribir o cambiar cualquier cosa que viva en Postgres: tablas, columnas, diseño de esquema, migraciones, políticas RLS, índices, triggers, funciones, pg_cron/pgmq, pgvector, y al diagnosticar consultas lentas o timeouts.
 - Verifica los cambios contra el changelog/documentación actual de Supabase (vía Context7 o `supabase_search_docs`) antes de fiarte de tus datos de entrenamiento.
+- **Toda manipulación de la base de datos va por migración.** Cualquier cambio en la BD (tablas, columnas, índices, RLS, funciones, triggers, extensiones, seeds o datos) se aplica con MCP `apply_migration` con un nombre descriptivo en snake_case, nunca con DDL/SQL ad-hoc ni editando datos directamente vía `execute_sql`. El SQL aplicado se versiona en el repo en `supabase/migrations/<version>_<name>.sql`, donde `<version>` es el timestamp que devuelve `apply_migration` y el contenido es exactamente el SQL aplicado. `execute_sql` queda solo para lectura/verificación (consultas al catálogo, counts, advisors).
 
 ## MCPs
 
 - Playwright: las capturas y cualquier salida de Playwright van en `.playwright-mcp/` (gitignored).
 - Context7: úsalo para obtener la documentación actual de frameworks en lugar de fiarte de tus datos de entrenamiento.
-- Supabase: usa las herramientas MCP de Supabase para operaciones del proyecto (cambios de esquema, SQL, logs, advisors). Aplica migraciones con `apply_migration`, no con DDL ad-hoc.
+- Supabase: usa las herramientas MCP de Supabase para operaciones del proyecto (cambios de esquema, SQL, logs, advisors). Todo cambio en la BD se hace con `apply_migration` y se versiona en `supabase/migrations/` (ver regla en la sección Supabase); nunca con DDL ad-hoc.
 
 ## Agentes
 
